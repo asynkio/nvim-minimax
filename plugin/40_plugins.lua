@@ -62,6 +62,7 @@ now_if_args(function()
     'fish',
     'toml',
     'python',
+    'regex',
     'rust',
     'c',
     'cpp',
