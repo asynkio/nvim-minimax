@@ -179,7 +179,7 @@ later(function()
       bash = { 'shfmt' },
       fish = { 'fish_indent' },
       toml = { 'taplo' },
-      python = { 'ruff' },
+      python = { 'ruff_fix', 'ruff_format', 'ruff_organize_imports' },
       rust = { 'rustfmt' },
       c = { 'clang-format' },
       cpp = { 'clang-format' },
