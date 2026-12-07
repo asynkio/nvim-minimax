@@ -94,6 +94,16 @@ now_if_args(function()
   Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
 end)
 
+-- Rainbow delimiters =========================================================
+
+-- 'HiPhish/rainbow-delimiters.nvim' highlights matching brackets/delimiters
+-- in alternating colors using Tree-sitter. Works out of the box with no setup.
+--
+-- See also: https://github.com/HiPhish/rainbow-delimiters.nvim
+now_if_args(function()
+  add({ 'https://github.com/HiPhish/rainbow-delimiters.nvim' })
+end)
+
 -- Language servers ===========================================================
 
 -- Language Server Protocol (LSP) is a set of conventions that power creation of
