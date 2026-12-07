@@ -142,7 +142,7 @@ now_if_args(function()
     -- TOML
     'taplo',
     -- Python
-    'pyright',
+    'ty',
     'ruff',
     -- Rust
     'rust_analyzer',
