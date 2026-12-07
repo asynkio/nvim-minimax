@@ -246,7 +246,7 @@ end)
 -- 'keaising/im-select.nvim' switches the system input method based on Neovim's
 -- edit mode: English in Normal and Command-line modes, previously used one in
 -- Insert mode. This config uses 'fcitx5-remote' on Linux and 'im-select.exe'
--- on Windows.
+-- on Windows / WSL.
 --
 -- Current input method name can be checked with `fcitx5-remote -n`; with the
 -- default Fcitx5 setup the English one is 'keyboard-us'.
@@ -255,9 +255,12 @@ end)
 later(function()
   -- Keep platform-specific input method commands and identifiers together.
   -- Skip integration when the corresponding system tool is not installed.
+  local is_wsl = vim.fn.has('wsl') == 1
   local input_method
   if is_windows and executable('im-select') then
     input_method = { default_command = 'im-select', default_im_select = '1033' }
+  elseif is_wsl and executable('im-select.exe') then
+    input_method = { default_command = 'im-select.exe', default_im_select = '1033' }
   elseif vim.fn.has('linux') == 1 and executable('fcitx5-remote') then
     input_method = { default_command = 'fcitx5-remote', default_im_select = 'keyboard-us' }
   end
