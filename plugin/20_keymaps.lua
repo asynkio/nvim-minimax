@@ -25,6 +25,9 @@ nmap('<S-Down>',  '<C-w>j', 'Focus on below window')
 nmap('<S-Up>',    '<C-w>k', 'Focus on above window')
 nmap('<S-Right>', '<C-w>l', 'Focus on right window')
 
+-- Keep a single <Esc> available for the shell's vi bindings.
+vim.keymap.set('t', '<Esc><Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
+
 -- Many general mappings are created by 'mini.basics'. See 'plugin/30_mini.lua'
 
 -- stylua: ignore start
