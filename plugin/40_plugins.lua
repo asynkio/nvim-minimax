@@ -95,6 +95,16 @@ now_if_args(function()
   Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
 end)
 
+-- Rainbow delimiters =========================================================
+
+-- 'HiPhish/rainbow-delimiters.nvim' highlights matching brackets/delimiters
+-- in alternating colors using Tree-sitter. Works out of the box with no setup.
+--
+-- See also: https://github.com/HiPhish/rainbow-delimiters.nvim
+now_if_args(function()
+  add({ 'https://github.com/HiPhish/rainbow-delimiters.nvim' })
+end)
+
 -- Language servers ===========================================================
 
 -- Language Server Protocol (LSP) is a set of conventions that power creation of
@@ -133,7 +143,7 @@ now_if_args(function()
     -- TOML
     'taplo',
     -- Python
-    'pyright',
+    'ty',
     'ruff',
     -- Rust
     'rust_analyzer',
@@ -180,7 +190,7 @@ later(function()
       bash = { 'shfmt' },
       fish = { 'fish_indent' },
       toml = { 'taplo' },
-      python = { 'ruff' },
+      python = { 'ruff_fix', 'ruff_format', 'ruff_organize_imports' },
       rust = { 'rustfmt' },
       c = { 'clang-format' },
       cpp = { 'clang-format' },
@@ -237,7 +247,7 @@ end)
 -- 'keaising/im-select.nvim' switches the system input method based on Neovim's
 -- edit mode: English in Normal and Command-line modes, previously used one in
 -- Insert mode. This config uses 'fcitx5-remote' on Linux and 'im-select.exe'
--- on Windows.
+-- on Windows / WSL.
 --
 -- Current input method name can be checked with `fcitx5-remote -n`; with the
 -- default Fcitx5 setup the English one is 'keyboard-us'.
@@ -246,9 +256,12 @@ end)
 later(function()
   -- Keep platform-specific input method commands and identifiers together.
   -- Skip integration when the corresponding system tool is not installed.
+  local is_wsl = vim.fn.has('wsl') == 1
   local input_method
   if is_windows and executable('im-select') then
     input_method = { default_command = 'im-select', default_im_select = '1033' }
+  elseif is_wsl and executable('im-select.exe') then
+    input_method = { default_command = 'im-select.exe', default_im_select = '1033' }
   elseif vim.fn.has('linux') == 1 and executable('fcitx5-remote') then
     input_method = { default_command = 'fcitx5-remote', default_im_select = 'keyboard-us' }
   end
