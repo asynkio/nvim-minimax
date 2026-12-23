@@ -231,8 +231,30 @@ nmap_leader('sR', '<Cmd>lua MiniSessions.restart()<CR>',        'Restart')
 nmap_leader('sw', '<Cmd>lua MiniSessions.write()<CR>',          'Write current')
 
 -- t is for 'Terminal'
-nmap_leader('tT', '<Cmd>horizontal term<CR>', 'Terminal (horizontal)')
-nmap_leader('tt', '<Cmd>vertical term<CR>',   'Terminal (vertical)')
+local startup_cwd = function() return Config.startup_cwd end
+local current_file_dir = function()
+  local file = vim.api.nvim_buf_get_name(0)
+  if file ~= '' then
+    local dir = vim.fn.fnamemodify(file, ':p:h')
+    if vim.fn.isdirectory(dir) == 1 then return dir end
+  end
+  return vim.fn.getcwd()
+end
+local term_at = function(split_cmd, get_dir)
+  return function()
+    local dir = get_dir() or vim.fn.getcwd()
+    vim.cmd(split_cmd)
+    vim.cmd.lcd(vim.fn.fnameescape(dir))
+    vim.cmd.terminal()
+  end
+end
+
+nmap_leader('tT', '<Cmd>horizontal term<CR>',                  'Terminal (horizontal)')
+nmap_leader('tt', '<Cmd>vertical term<CR>',                    'Terminal (vertical)')
+nmap_leader('tP', term_at('horizontal new', startup_cwd),      'Terminal at pwd (horizontal)')
+nmap_leader('tp', term_at('vertical new',   startup_cwd),      'Terminal at pwd (vertical)')
+nmap_leader('tF', term_at('horizontal new', current_file_dir), 'Terminal at file dir (horizontal)')
+nmap_leader('tf', term_at('vertical new',   current_file_dir), 'Terminal at file dir (vertical)')
 
 -- v is for 'Visits'. Common usage:
 -- - `<Leader>vv` - add    "core" label to current file.
